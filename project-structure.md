@@ -62,13 +62,3 @@ frontend/
 ├── .gitignore              # Files to be ignored by Git
 ├── package.json            # Project dependencies and scripts
 └── tailwind.config.js      # Configuration file for Tailwind CSS
-
-
-
-  apiKey: "AIzaSyABqNvWGB6nuP6gHvCRL07db6y-UxK257w",
-  authDomain: "shreeji-prints.firebaseapp.com",
-  projectId: "shreeji-prints",
-  storageBucket: "shreeji-prints.firebasestorage.app",
-  messagingSenderId: "367632065467",
-  appId: "1:367632065467:web:0c4f042576ab0bdf461a9e",
-  measurementId: "G-8C75404TS5"
