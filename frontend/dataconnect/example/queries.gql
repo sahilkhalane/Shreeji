@@ -1,0 +1,37 @@
+mutation InsertProductionLog @auth(level: USER) {
+  productionLog_insert(data: {
+    machineId: "550e8400-e29b-41d4-a716-446655440000",
+    supervisorId: "650e8400-e29b-41d4-a716-446655440001",
+    userId: "750e8400-e29b-41d4-a716-446655440002",
+    logDate: "2024-04-29",
+    meterage: 12345,
+    notes: "Example log entry"
+  })
+}
+
+query ListMachines @auth(level: PUBLIC) {
+  machines {
+    id
+    name
+    description
+  }
+}
+
+mutation UpdateUser @auth(level: USER) {
+  user_update(
+    key: { id: "750e8400-e29b-41d4-a716-446655440002" }
+    data: {
+      displayName: "Updated User Name"
+      role: "admin"
+    }
+  )
+}
+
+query GetProductionLogsForMachine @auth(level: USER) {
+  productionLogs(where: { machineId: { eq: "550e8400-e29b-41d4-a716-446655440000" } }) {
+    id
+    logDate
+    meterage
+    notes
+  }
+}

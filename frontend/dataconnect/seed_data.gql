@@ -1,0 +1,36 @@
+mutation SeedData @auth(level: USER) {
+  machine_insertMany(data: [
+    {
+      name: "Machine 1",
+      description: "Description for Machine 1",
+      createdAt_expr: "request.time"
+    },
+    {
+      name: "Machine 2",
+      description: "Description for Machine 2",
+      createdAt_expr: "request.time"
+    }
+  ])
+  supervisor_insertMany(data: [
+    {
+      name: "Supervisor 1",
+      createdAt_expr: "request.time"
+    },
+    {
+      name: "Supervisor 2",
+      createdAt_expr: "request.time"
+    }
+  ])
+  user_insertMany(data: [
+    {
+      displayName: "User 1",
+      email: "user1@example.com",
+      createdAt_expr: "request.time"
+    },
+    {
+      displayName: "User 2",
+      email: "user2@example.com",
+      createdAt_expr: "request.time"
+    }
+  ])
+}

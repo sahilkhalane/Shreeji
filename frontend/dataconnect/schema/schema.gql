@@ -1,0 +1,27 @@
+type User @table {
+  email: String!
+  displayName: String!
+  createdAt: Timestamp!
+  role: String
+}
+
+type Supervisor @table {
+  name: String!
+  createdAt: Timestamp!
+}
+
+type Machine @table {
+  name: String!
+  createdAt: Timestamp!
+  description: String
+}
+
+type ProductionLog @table {
+  logDate: Date!
+  meterage: Int!
+  createdAt: Timestamp!
+  notes: String
+  user: User
+  supervisor: Supervisor
+  machine: Machine
+}
